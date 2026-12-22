@@ -303,11 +303,11 @@ Describe "XAML document" {
         $tabItems = @($script:xaml.SelectNodes('//*[local-name()="TabControl"][@Name="WPFTabNav"]/*[local-name()="TabItem"]'))
         $actualTabs = @($tabItems | ForEach-Object { "$($_.GetAttribute("Name")):$($_.GetAttribute("Header"))" })
         $expectedTabs = @(
-            "WPFTab1:Install",
-            "WPFTab2:Tweaks",
-            "WPFTab3:Config",
-            "WPFTab4:Updates",
-            "WPFTab5:Win11ISO",
+            "WPFTab1:Instalar",
+            "WPFTab2:Ajustes",
+            "WPFTab3:Configurações",
+            "WPFTab4:Atualizações",
+            "WPFTab5:ISO do Windows 11",
             "WPFTab6:AppX"
         )
 
