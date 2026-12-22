@@ -397,6 +397,9 @@ function Start-WinUtilUserInterface {
         Set-WinUtilTaskbaritem -overlay "logo"
     })
 
+    $sync["WPFIlustreFilesDownload"].Add_Click({
+        Start-Process "https://github.com/DisneyMjr/ilustrefiles/releases/latest"
+    })
     $sync["WPFIlustreOrbeDownload"].Add_Click({
         Start-Process "https://github.com/DisneyMjr/OrbeCad/releases/latest"
     })

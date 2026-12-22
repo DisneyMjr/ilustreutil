@@ -43,6 +43,23 @@ jobs:
               throw 'Unexpected window title.'
           }
 
+          # Check the embedded XAML that the compiled launcher will load.
+          $compiled = [IO.File]::ReadAllText($scriptPath)
+          $start = '$inputXML = @' + "'"
+          $xamlOffset = $compiled.IndexOf($start) + $start.Length
+          $xamlEnd = $compiled.IndexOf("'@", $xamlOffset)
+          [xml]$compiledXaml = $compiled.Substring($xamlOffset, $xamlEnd - $xamlOffset).Trim()
+          $expectedTabs = 'Install', 'Tweaks', 'Config', 'Updates', 'Win11ISO', 'AppX'
+          for ($i = 0; $i -lt $expectedTabs.Count; $i++) {
+              $node = $compiledXaml.SelectSingleNode("//*[local-name()='TabItem' and @Name='WPFTab$($i + 1)']")
+              if (-not $node -or $node.GetAttribute('Header') -cne $expectedTabs[$i]) {
+                  throw "Unexpected internal tab name for WPFTab$($i + 1)."
+              }
+          }
+          $label = $compiledXaml.SelectSingleNode("//*[local-name()='ToggleButton' and @Name='WPFTab3BT']")
+          if ($label.InnerText.Trim() -cne ('Configura' + [char]0xE7 + [char]0xF5 + 'es')) {
+              throw 'The compiled interface did not preserve the Portuguese label.'
+          }
           $catalog = Get-Content .\config\applications.json -Raw -Encoding UTF8 | ConvertFrom-Json
           $profile = Get-Content .\profiles\estudio-criativo.json -Raw -Encoding UTF8 | ConvertFrom-Json
           if (-not $profile) { throw 'Empty creative studio profile.' }
@@ -90,7 +107,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          ILUSTRE_VERSION: ${{ inputs.version || 'v0.1.3' }}
+          ILUSTRE_VERSION: ${{ inputs.version || 'v0.1.4' }}
         run: |
           if ($env:ILUSTRE_VERSION -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
               throw 'Expected a version in the format v0.1.0.'

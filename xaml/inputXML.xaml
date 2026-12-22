@@ -1122,7 +1122,7 @@
                     Background="{DynamicResource ButtonConfigBackgroundColor}" Foreground="{DynamicResource ButtonConfigForegroundColor}" FontWeight="Bold" Name="WPFTab3BT">
                     <ToggleButton.Content>
                         <TextBlock Style="{StaticResource TabButtonLabel}" Background="Transparent" Foreground="{DynamicResource ButtonConfigForegroundColor}">
-                            <Underline>C</Underline>onfigurações
+                            <Underline>C</Underline>onfigura&#231;&#245;es
                         </TextBlock>
                     </ToggleButton.Content>
                 </ToggleButton>
@@ -1130,7 +1130,7 @@
                     Background="{DynamicResource ButtonUpdatesBackgroundColor}" Foreground="{DynamicResource ButtonUpdatesForegroundColor}" FontWeight="Bold" Name="WPFTab4BT">
                     <ToggleButton.Content>
                         <TextBlock Style="{StaticResource TabButtonLabel}" Background="Transparent" Foreground="{DynamicResource ButtonUpdatesForegroundColor}">
-                            At<Underline>u</Underline>alizações
+                            At<Underline>u</Underline>aliza&#231;&#245;es
                         </TextBlock>
                     </ToggleButton.Content>
                 </ToggleButton>
@@ -1436,7 +1436,7 @@
         </Grid>
 
         <TabControl Name="WPFTabNav" Background="Transparent" Width="Auto" Height="Auto" BorderBrush="Transparent" BorderThickness="0" Grid.Row="2" Grid.Column="0" Padding="-1">
-            <TabItem Header="Instalar" Visibility="Collapsed" Name="WPFTab1">
+            <TabItem Header="Install" Visibility="Collapsed" Name="WPFTab1">
                 <Grid Background="Transparent" >
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -1492,6 +1492,9 @@
                                 <TextBlock Text="Programas da Ilustre" FontWeight="SemiBold"
                                            Foreground="{DynamicResource MainForegroundColor}"
                                            VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <Button Name="WPFIlustreFilesDownload" Content="Baixar Ilustre Files"
+                                        ToolTip="Abre as vers&#245;es oficiais do Ilustre Files no GitHub."
+                                        Margin="2" Padding="10,4"/>
                                 <Button Name="WPFIlustreOrbeDownload" Content="Baixar Orbe CAD"
                                         ToolTip="Abre as vers&#245;es oficiais do Orbe CAD no GitHub."
                                         Margin="2" Padding="10,4"/>
@@ -1575,7 +1578,7 @@
                     </Grid>
                 </Grid>
             </TabItem>
-            <TabItem Header="Ajustes" Visibility="Collapsed" Name="WPFTab2">
+            <TabItem Header="Tweaks" Visibility="Collapsed" Name="WPFTab2">
                 <Grid>
                     <!-- Main content area with a ScrollViewer -->
                     <Grid.RowDefinitions>
@@ -1692,13 +1695,13 @@
                     </Grid>
                 </Grid>
             </TabItem>
-            <TabItem Header="Configurações" Visibility="Collapsed" Name="WPFTab3">
+            <TabItem Header="Config" Visibility="Collapsed" Name="WPFTab3">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Margin="{DynamicResource TabContentMargin}">
                     <Grid Name="featurespanel" Grid.Row="1" Background="Transparent">
                     </Grid>
                 </ScrollViewer>
             </TabItem>
-            <TabItem Header="Atualizações" Visibility="Collapsed" Name="WPFTab4">
+            <TabItem Header="Updates" Visibility="Collapsed" Name="WPFTab4">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="{DynamicResource TabContentMargin}">
                     <Grid Background="Transparent" MaxWidth="1250" HorizontalAlignment="Center">
                         <Grid.RowDefinitions>
@@ -1845,7 +1848,7 @@
                     </Grid>
                 </ScrollViewer>
             </TabItem>
-            <TabItem Header="ISO do Windows 11" Visibility="Collapsed" Name="WPFTab5">
+            <TabItem Header="Win11ISO" Visibility="Collapsed" Name="WPFTab5">
                 <Grid Name="Win11ISOPanel" Margin="{DynamicResource TabContentMargin}" Background="Transparent">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*"/>
