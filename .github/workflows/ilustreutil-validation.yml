@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      version:
+        description: Versao da publicacao (exemplo v0.1.0). Deixe em branco para apenas validar.
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -36,3 +41,40 @@ jobs:
                   throw "Invalid profile entry: $entry"
               }
           }
+
+      - name: Preparar arquivos do IlustreUtil
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          Copy-Item .\winutil.ps1 .\dist\ilustreutil.ps1
+          Copy-Item .\LICENSE .\dist\LICENSE
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        with:
+          name: ilustreutil-release
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.version != ''
+    needs: validate
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ilustreutil-release
+          path: dist
+      - name: Publicar no GitHub Releases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ILUSTRE_VERSION: ${{ inputs.version }}
+        run: |
+          if ($env:ILUSTRE_VERSION -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+              throw 'Expected a version in the format v0.1.0.'
+          }
+          gh release create $env:ILUSTRE_VERSION dist/ilustreutil.ps1 dist/LICENSE --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "IlustreUtil $env:ILUSTRE_VERSION" --notes 'Versao compilada do IlustreUtil para Windows.' --latest
+          if ($LASTEXITCODE -ne 0) { throw 'GitHub release publication failed.' }
