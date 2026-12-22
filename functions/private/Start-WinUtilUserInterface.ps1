@@ -397,6 +397,13 @@ function Start-WinUtilUserInterface {
         Set-WinUtilTaskbaritem -overlay "logo"
     })
 
+    $sync["WPFIlustreOrbeDownload"].Add_Click({
+        Start-Process "https://github.com/DisneyMjr/OrbeCad/releases/latest"
+    })
+    $sync["WPFIlustreMarketDownload"].Add_Click({
+        Start-Process "https://github.com/DisneyMjr/Ilustre-Pesquisa-de-Mercado/releases/latest"
+    })
+
     $sync["ThemeButton"].Add_Click({
         Invoke-WPFPopup -PopupActionTable @{ "Settings" = "Hide"; "Theme" = "Toggle"; "FontScaling" = "Hide" }
     })
