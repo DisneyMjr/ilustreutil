@@ -393,11 +393,6 @@ function Start-WinUtilUserInterface {
         $sync["Form"].MaxHeight = [Double]::PositiveInfinity
     })
 
-    Measure-WinUtilStep -Scope "UI" -Name "build nav logo" -ScriptBlock {
-        $NavLogoPanel = $sync["Form"].FindName("NavLogoPanel")
-        $NavLogoPanel.Children.Add((Invoke-WinUtilAssets -Type "logo" -Size 25)) | Out-Null
-    }
-
     $sync["Form"].Add_Activated({
         Set-WinUtilTaskbaritem -overlay "logo"
     })
@@ -450,10 +445,11 @@ function Start-WinUtilUserInterface {
 Author   : <a href="https://github.com/ChrisTitusTech">@ChrisTitusTech</a>
 UI       : <a href="https://github.com/MyDrift-user">@MyDrift-user</a>, <a href="https://github.com/Marterich">@Marterich</a>
 Runspace : <a href="https://github.com/DeveloperDurp">@DeveloperDurp</a>, <a href="https://github.com/Marterich">@Marterich</a>
-GitHub   : <a href="https://github.com/ChrisTitusTech/winutil">ChrisTitusTech/winutil</a>
-Version  : <a href="https://github.com/ChrisTitusTech/winutil/releases/tag/$($sync.version)">$($sync.version)</a>
+Fork     : <a href="https://github.com/DisneyMjr/ilustreutil">DisneyMjr/ilustreutil</a>
+Original : <a href="https://github.com/ChrisTitusTech/winutil">ChrisTitusTech/winutil</a>
+Build    : $($sync.version)
 "@
-        Show-CustomDialog -Title "About" -Message $authorInfo
+        Show-CustomDialog -Title "Sobre o IlustreUtil" -Message $authorInfo
     })
     $sync["DocumentationMenuItem"].Add_Click({
         Invoke-WPFPopup -Action "Hide" -Popups @("Settings")
