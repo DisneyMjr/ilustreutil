@@ -169,7 +169,7 @@ if (`$launch.Headless) { `$env:WINUTIL_HEADLESS_CHILD = '1' }
 if (`$launch.ScriptPath) {
     & `$launch.ScriptPath @invokeParameters
 } else {
-    `$remoteScript = [ScriptBlock]::Create((Invoke-RestMethod 'https://github.com/DisneyMjr/ilustreutil/releases/latest/download/ilustreutil.ps1' -ErrorAction Stop))
+    `$remoteScript = [ScriptBlock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/DisneyMjr/ilustreutil/main/i.ps1' -ErrorAction Stop))
     & `$remoteScript @invokeParameters
 }
 "@
