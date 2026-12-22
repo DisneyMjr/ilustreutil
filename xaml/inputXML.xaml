@@ -1463,7 +1463,7 @@
                         <ToggleButton Name="WPFSearchChipMultimediaTools" Content="Multimedia Tools"  Style="{StaticResource FilterChipToggleStyle}"/>
                         <ToggleButton Name="WPFSearchChipProTools"        Content="Pro Tools"         Style="{StaticResource FilterChipToggleStyle}"/>
                         <ToggleButton Name="WPFSearchChipSelfhostedTools" Content="Selfhosted Tools"  Style="{StaticResource FilterChipToggleStyle}"/>
-                        <ToggleButton Name="WPFSearchChipUtilities"       Content="Utilities"         Style="{StaticResource FilterChipToggleStyle}"/>
+                        <ToggleButton Name="WPFSearchChipUtilities"       Content="Utilit&#225;rios"         Style="{StaticResource FilterChipToggleStyle}"/>
                     </WrapPanel>
 
                     <Grid Grid.Row="1" Margin="{DynamicResource TabContentMargin}">
@@ -1473,10 +1473,37 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
-                            <Grid Name="appscategory" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <WrapPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="5,0,5,8">
+                                <WrapPanel.Style>
+                                    <Style TargetType="WrapPanel">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsChecked, ElementName=WPFSearchChipUtilities}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </WrapPanel.Style>
+                                <TextBlock Text="Programas da Ilustre" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource MainForegroundColor}"
+                                           VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <Button Name="WPFIlustreOrbeDownload" Content="Baixar Orbe CAD"
+                                        ToolTip="Abre as vers&#245;es oficiais do Orbe CAD no GitHub."
+                                        Margin="2" Padding="10,4"/>
+                                <Button Name="WPFIlustreMarketDownload" Content="Baixar Ilustre Pesquisa de Mercado"
+                                        ToolTip="Abre as vers&#245;es oficiais do Ilustre Pesquisa de Mercado no GitHub."
+                                        Margin="2" Padding="10,4"/>
+                            </WrapPanel>
+
+                            <Grid Name="appscategory" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                             </Grid>
 
-                            <Grid Name="appspanel" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                            <Grid Name="appspanel" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                             </Grid>
                         </Grid>
 
