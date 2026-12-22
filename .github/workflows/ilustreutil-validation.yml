@@ -1,0 +1,38 @@
+name: Validar IlustreUtil
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar e validar o script
+        shell: powershell
+        run: |
+          .\Compile.ps1
+          $tokens = $null
+          $parseErrors = $null
+          $scriptPath = (Resolve-Path .\winutil.ps1).Path
+          [void][System.Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$parseErrors)
+          if ($parseErrors) { throw ($parseErrors -join [Environment]::NewLine) }
+
+          [xml]$xaml = Get-Content .\xaml\inputXML.xaml -Raw -Encoding UTF8
+          if ($xaml.DocumentElement.GetAttribute('Title') -ne 'IlustreUtil') {
+              throw 'Unexpected window title.'
+          }
+
+          $catalog = Get-Content .\config\applications.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          $profile = Get-Content .\profiles\estudio-criativo.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          if (-not $profile) { throw 'Empty creative studio profile.' }
+          foreach ($entry in $profile) {
+              if ($entry -notmatch '^WPFInstall(.+)$' -or -not $catalog.PSObject.Properties[$Matches[1]]) {
+                  throw "Invalid profile entry: $entry"
+              }
+          }
