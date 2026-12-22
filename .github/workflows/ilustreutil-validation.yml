@@ -80,7 +80,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          ILUSTRE_VERSION: ${{ inputs.version || 'v0.1.0' }}
+          ILUSTRE_VERSION: ${{ inputs.version || 'v0.1.1' }}
         run: |
           if ($env:ILUSTRE_VERSION -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
               throw 'Expected a version in the format v0.1.0.'
@@ -89,7 +89,7 @@ jobs:
               $publishedAssets = gh release view $env:ILUSTRE_VERSION --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets[].name' 2>$null
               if ($LASTEXITCODE -eq 0) {
                   if ($publishedAssets -notcontains 'ilustreutil.ps1') {
-                      throw 'The first release exists but is missing ilustreutil.ps1.'
+                      throw 'The release exists but is missing ilustreutil.ps1.'
                   }
                   Write-Host 'The first release is already published.'
                   exit 0
