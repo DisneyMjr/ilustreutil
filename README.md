@@ -2,6 +2,14 @@
 
 Utilitário da Agência Ilustre para preparar PCs Windows. O projeto é um fork do [WinUtil, de Chris Titus Tech](https://github.com/ChrisTitusTech/winutil), com a licença [MIT original](LICENSE).
 
+## Abrir a partir de uma versão publicada
+
+Com o PowerShell aberto como administrador, execute este comando para abrir a versão mais recente publicada nos [Releases do IlustreUtil](https://github.com/DisneyMjr/ilustreutil/releases).
+
+```powershell
+& ([scriptblock]::Create((irm 'https://github.com/DisneyMjr/ilustreutil/releases/latest/download/ilustreutil.ps1' -ErrorAction Stop)))
+```
+
 ## Abrir a partir do código-fonte
 
 Baixe ou clone o repositório. Abra o PowerShell como administrador na pasta do projeto. Compile e inicie a interface:
@@ -26,7 +34,7 @@ Os links abaixo apontam para o projeto original. Os comandos de download do WinU
 - [YouTube Tutorial](https://www.youtube.com/watch?v=6UQZ5oQg8XA)
 - [ChrisTitus.com Article](https://christitus.com/windows-tool/)
 - [Known Issues](https://winutil.christitus.com/knownissues/)
-- [Report an Issue](https://github.com/ChrisTitusTech/winutil/issues)
+- [Reportar um problema no IlustreUtil](https://github.com/DisneyMjr/ilustreutil/issues)
 
 ---
 
