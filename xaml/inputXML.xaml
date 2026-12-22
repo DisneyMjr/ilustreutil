@@ -1099,6 +1099,8 @@
             <StackPanel Name="NavDockPanel" Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center" Margin="5,5,10,5">
                 <!-- Leave the logo's scaled Viewbox unrounded to avoid clipping at fractional DPI. -->
                 <StackPanel Name="NavLogoPanel" Orientation="Horizontal" HorizontalAlignment="Left" Background="Transparent" SnapsToDevicePixels="True" UseLayoutRounding="False" Margin="10,0,20,0">
+                    <TextBlock Text="IlustreUtil" FontSize="18" FontWeight="Bold"
+                               Foreground="{DynamicResource MainForegroundColor}" VerticalAlignment="Center"/>
                 </StackPanel>
                 <ToggleButton Style="{StaticResource TabToggleButton}" Margin="0,0,5,0" Height="{DynamicResource TabButtonHeight}" MinWidth="{DynamicResource TabButtonWidth}"
                     Background="{DynamicResource ButtonInstallBackgroundColor}" Foreground="white" FontWeight="Bold" Name="WPFTab1BT">
@@ -1112,7 +1114,7 @@
                     Background="{DynamicResource ButtonTweaksBackgroundColor}" Foreground="{DynamicResource ButtonTweaksForegroundColor}" FontWeight="Bold" Name="WPFTab2BT">
                     <ToggleButton.Content>
                         <TextBlock Style="{StaticResource TabButtonLabel}" Background="Transparent" Foreground="{DynamicResource ButtonTweaksForegroundColor}">
-                            <Underline>A</Underline>justes
+                            Ajus<Underline>t</Underline>es
                         </TextBlock>
                     </ToggleButton.Content>
                 </ToggleButton>
