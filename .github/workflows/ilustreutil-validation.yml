@@ -28,6 +28,16 @@ jobs:
           [void][System.Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$parseErrors)
           if ($parseErrors) { throw ($parseErrors -join [Environment]::NewLine) }
 
+          # Exercise the downloaded-script path in Windows PowerShell 5.1 with a UTF-8 fixture.
+          function Invoke-WebRequest {
+              param($Uri, [switch]$UseBasicParsing, $OutFile, $ErrorAction)
+              $sample = "'Configura" + [char]0xE7 + [char]0xF5 + "es'"
+              [IO.File]::WriteAllText($OutFile, $sample, [Text.UTF8Encoding]::new($false))
+          }
+          $expected = 'Configura' + [char]0xE7 + [char]0xF5 + 'es'
+          if ((.\i.ps1) -cne $expected) { throw 'The launcher did not preserve UTF-8.' }
+          Remove-Item Function:\Invoke-WebRequest
+
           [xml]$xaml = Get-Content .\xaml\inputXML.xaml -Raw -Encoding UTF8
           if ($xaml.DocumentElement.GetAttribute('Title') -ne 'IlustreUtil') {
               throw 'Unexpected window title.'
@@ -80,7 +90,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          ILUSTRE_VERSION: ${{ inputs.version || 'v0.1.1' }}
+          ILUSTRE_VERSION: ${{ inputs.version || 'v0.1.2' }}
         run: |
           if ($env:ILUSTRE_VERSION -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
               throw 'Expected a version in the format v0.1.0.'
