@@ -299,15 +299,15 @@ Describe "XAML document" {
         }
     }
 
-    It "defines core tabs in the expected order" {
+    It "preserves the internal names used to initialize the core tabs" {
         $tabItems = @($script:xaml.SelectNodes('//*[local-name()="TabControl"][@Name="WPFTabNav"]/*[local-name()="TabItem"]'))
         $actualTabs = @($tabItems | ForEach-Object { "$($_.GetAttribute("Name")):$($_.GetAttribute("Header"))" })
         $expectedTabs = @(
-            "WPFTab1:Instalar",
-            "WPFTab2:Ajustes",
-            "WPFTab3:Configurações",
-            "WPFTab4:Atualizações",
-            "WPFTab5:ISO do Windows 11",
+            "WPFTab1:Install",
+            "WPFTab2:Tweaks",
+            "WPFTab3:Config",
+            "WPFTab4:Updates",
+            "WPFTab5:Win11ISO",
             "WPFTab6:AppX"
         )
 
