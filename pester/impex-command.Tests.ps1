@@ -38,7 +38,7 @@ Describe "Exported configuration clipboard command" {
 
         $result | Should -Be $configPath
         Should -Invoke Invoke-RestMethod -Times 1 -Exactly -ParameterFilter {
-            $Uri -eq 'https://github.com/DisneyMjr/ilustreutil/releases/latest/download/ilustreutil.ps1'
+            $Uri -eq 'https://raw.githubusercontent.com/DisneyMjr/ilustreutil/main/i.ps1'
         }
     }
 }
