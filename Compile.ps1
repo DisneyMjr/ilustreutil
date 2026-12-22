@@ -43,7 +43,7 @@ $iconsObject = [pscustomobject]$icons
 $sync.configs["icons"] = $iconsObject
 $script += "`$sync.configs.icons = @'`r`n$($iconsObject | ConvertTo-Json)`r`n'@ | ConvertFrom-Json"
 
-$xaml = Get-Content -Path xaml\inputXML.xaml -Raw
+$xaml = Get-Content -Path xaml\inputXML.xaml -Raw -Encoding UTF8
 $script += "`$inputXML = @'`r`n$xaml`r`n'@"
 
 $autounattendXml = Get-Content -Path tools\autounattend.xml -Raw
@@ -51,7 +51,7 @@ $script += "`$WinUtilAutounattendXml = @'`r`n$autounattendXml`r`n'@"
 
 $script += Get-Content -Path scripts\main.ps1 -Raw
 
-Set-Content -Path winutil.ps1 -Value $script
+[IO.File]::WriteAllText((Join-Path (Get-Location).Path 'winutil.ps1'), ($script -join $OFS) + $OFS, [Text.UTF8Encoding]::new($true))
 
 if ($Run) {
     .\Winutil.ps1
