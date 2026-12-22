@@ -7,7 +7,7 @@ Utilitário da Agência Ilustre para preparar PCs Windows. O projeto é um fork 
 Com o PowerShell aberto como administrador, execute este comando para abrir a versão mais recente publicada nos [Releases do IlustreUtil](https://github.com/DisneyMjr/ilustreutil/releases).
 
 ```powershell
-& ([scriptblock]::Create((irm 'https://github.com/DisneyMjr/ilustreutil/releases/latest/download/ilustreutil.ps1' -ErrorAction Stop)))
+irm https://raw.githubusercontent.com/DisneyMjr/ilustreutil/main/i.ps1 | iex
 ```
 
 ## Abrir a partir do código-fonte
