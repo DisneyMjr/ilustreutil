@@ -62,7 +62,7 @@ function Invoke-WPFImpex {
                     $jsonFile | Out-File -LiteralPath $Config -Force
                     # Keep the path literal when the copied command is pasted into PowerShell.
                     $escapedConfig = [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent($Config)
-                    "& ([ScriptBlock]::Create((Invoke-RestMethod 'https://github.com/DisneyMjr/ilustreutil/releases/latest/download/ilustreutil.ps1' -ErrorAction Stop))) -Config '$escapedConfig'" | Set-Clipboard
+                    "& ([ScriptBlock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/DisneyMjr/ilustreutil/main/i.ps1' -ErrorAction Stop))) -Config '$escapedConfig'" | Set-Clipboard
                 }
             } catch {
                 Write-Error "An error occurred while exporting: $_"
