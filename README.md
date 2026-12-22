@@ -1,63 +1,24 @@
-# Chris Titus Tech's Windows Utility
+# IlustreUtil
 
-[![Version](https://img.shields.io/github/v/release/ChrisTitusTech/winutil?color=%230567ff&label=Latest%20Release&style=for-the-badge)](https://github.com/ChrisTitusTech/winutil/releases/latest)
-![Downloads](https://img.shields.io/github/downloads/ChrisTitusTech/winutil/winutil.ps1?label=Total%20Downloads&style=for-the-badge)
-[![Discord](https://dcbadge.limes.pink/api/server/https://discord.gg/RUbZUZyByQ?theme=default-inverted&style=for-the-badge)](https://discord.gg/RUbZUZyByQ)
+Utilitário da Agência Ilustre para preparar PCs Windows. O projeto é um fork do [WinUtil, de Chris Titus Tech](https://github.com/ChrisTitusTech/winutil), com a licença [MIT original](LICENSE).
 
-A curated compilation of Windows system tasks to streamline **installs**, debloat with **tweaks**, troubleshoot with **config**, and configure **Windows updates**. Run it fresh on every new Windows install.
+## Abrir a partir do código-fonte
 
-![Title Screen](docs/src/assets/branding/title-screen.png)
-
-
----
-
-## Quick Start
-
-> **WinUtil must be run as Administrator** because it performs system-wide changes.
-
-Open PowerShell or Terminal as admin, then run:
-
-**Stable Branch (recommended)**
-```ps1
-irm https://christitus.com/win | iex
-```
-
-**Development Branch**
-```ps1
-irm https://christitus.com/windev | iex
-```
-
-### How to open an admin terminal
-
-- **Start menu:** Right-click Start → *Windows PowerShell (Admin)* or *Terminal (Admin)*
-- **Search:** Press the `Windows key`, and type `PowerShell` or `Terminal`, then `Ctrl + Shift + Enter`
-
----
-
-## Automation / Presets
-
-Apply a predefined configuration without manual selection:
+Baixe ou clone o repositório. Abra o PowerShell como administrador na pasta do projeto. Compile e inicie a interface:
 
 ```powershell
-& ([ScriptBlock]::Create((irm https://christitus.com/win))) -Preset Standard
+.\Compile.ps1 -Run
 ```
 
-| Preset | Description |
-|--------|-------------|
-| `Standard` | Balanced defaults for most users |
-| `Minimal` | Minimal changes to suit every user |
-| `Advanced` | Deep tweaks for power users |
+## Perfil Estúdio Criativo
 
-To view exactly what each preset does, see:
-https://github.com/ChrisTitusTech/winutil/blob/main/config/preset.json
+Na interface, abra **Importar** e selecione `profiles/estudio-criativo.json`. O perfil preenche a seleção de aplicativos. Confira a lista na aba **Instalar**, deixe marcados os que deseja e inicie a instalação quando estiver pronto.
 
----
+O perfil reúne Blender, GIMP, Krita, OBS Studio, Audacity, HandBrake, VLC e 7-Zip. A configuração contém apenas seleções de aplicativos.
 
-## Build & Develop
+## Documentação e créditos
 
-See https://github.com/ChrisTitusTech/winutil/blob/main/.github/CONTRIBUTING.md
-
----
+Os links abaixo apontam para o projeto original. Os comandos de download do WinUtil executam a edição de Chris Titus Tech.
 
 ## Resources
 
